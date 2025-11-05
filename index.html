@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infográfico: A Regra das 3 Prioridades</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0a192f;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 400px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        .chart-container-bar {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        .flow-step {
+            flex-basis: 250px;
+        }
+        
+        .circuit-card {
+            position: relative;
+            overflow: hidden;
+            border: 1px solid #132f5e;
+            background-color: #112240;
+        }
+        .circuit-card::before,
+        .circuit-card::after {
+            content: '';
+            position: absolute;
+            opacity: 0.5;
+            z-index: 0;
+            pointer-events: none;
+        }
+        .circuit-card::before {
+            top: 10px;
+            left: 10px;
+            width: 60px;
+            height: 60px;
+            border-top: 2px solid #F7931A;
+            border-left: 2px solid #F7931A;
+            border-top-left-radius: 12px;
+        }
+        .circuit-card::after {
+            bottom: 10px;
+            right: 10px;
+            width: 60px;
+            height: 60px;
+            border-bottom: 2px solid #64ffda;
+            border-right: 2px solid #64ffda;
+            border-bottom-right-radius: 12px;
+        }
+        .circuit-card > * {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .spinner {
+            border: 4px solid rgba(255, 255, 255, 0.2);
+            border-top-color: #F7931A;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        #suggestionsOutput p {
+            margin-bottom: 0.5rem;
+        }
+        #suggestionsOutput strong {
+            color: #F7931A;
+        }
+        #suggestionsOutput em {
+            color: #ccd6f6;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body class="bg-[#0a192f] text-gray-100">
+
+    <div class="max-w-6xl mx-auto p-4 md:p-8">
+
+        <header class="text-center my-12">
+            <h1 class="text-4xl md:text-5xl font-bold text-[#F7931A] mb-4">A Regra das 3 Prioridades</h1>
+            <p class="text-xl md:text-2xl text-[#ccd6f6]">Transforme semanas caóticas em execução com foco</p>
+        </header>
+
+        <section id="problema" class="my-16">
+            <div class="circuit-card rounded-lg shadow-xl p-6 md:p-8">
+                <h2 class="text-3xl font-bold text-center mb-6 text-[#F7931A]">Por que você se sente sempre atrasado?</h2>
+                <div class="grid md:grid-cols-2 gap-8 items-center">
+                    <div>
+                        <p class="text-lg mb-4 text-[#a8b2d1]">Listas infinitas confundem urgência com importância. Sem critérios, você diz sim para tudo e termina o dia "apagando incêndios".</p>
+                        <p class="text-lg font-semibold mb-4 text-[#ccd6f6]">O maior culpado? A troca de contexto (*context switching*).</p>
+                        <ul class="list-disc list-inside space-y-2 text-[#a8b2d1]">
+                            <li>Caixa de entrada lotada</li>
+                            <li>Tarefas iniciadas e não concluídas</li>
+                            <li>Sensação constante de atraso</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <p class="text-center font-semibold text-lg mb-2 text-[#ccd6f6]">A troca de tarefas rouba até 40% da sua energia produtiva.</p>
+                        <div class="chart-container">
+                            <canvas id="energyChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="solucao" class="my-16 text-center p-8 bg-[#F7931A] rounded-lg shadow-xl">
+            <h2 class="text-3xl font-bold text-[#0a192f] mb-2">A Solução em 1 Frase</h2>
+            <p class="text-2xl md:text-3xl font-semibold text-[#0a192f]">Encerre cada dia com <span class="bg-[#0a192f] text-[#F7931A] px-2 py-1 rounded">3 prioridades concluídas</span> que geram resultado mensurável.</p>
+        </section>
+
+        <section id="metodo" class="my-16">
+            <h2 class="text-3xl font-bold text-center mb-8 text-[#F7931A]">O Método: 5 Etapas em 20 Minutos</h2>
+            <p class="text-lg text-center max-w-3xl mx-auto mb-10 text-[#a8b2d1]">Este processo rápido, feito pela manhã ou na noite anterior, é a chave para definir seu foco e garantir entregas de valor.</p>
+            <div class="flex flex-wrap justify-center items-stretch gap-6">
+                
+                <div class="bg-[#112240] rounded-lg shadow-xl p-6 flow-step flex flex-col border border-[#132f5e]">
+                    <span class="text-sm font-bold text-[#F7931A]">ETAPA 1 (3 min)</span>
+                    <h3 class="text-xl font-bold text-white mb-2">Coletar</h3>
+                    <p class="text-[#a8b2d1] text-sm flex-grow">Faça um despejo mental rápido de tudo que está te ocupando. Use papel ou notas rápidas.</p>
+                </div>
+
+                <div class="hidden md:flex items-center text-4xl text-[#F7931A] font-bold">→</div>
+
+                <div class="bg-[#112240] rounded-lg shadow-xl p-6 flow-step flex flex-col border border-[#132f5e]">
+                    <span class="text-sm font-bold text-[#F7931A]">ETAPA 2 (4 min)</span>
+                    <h3 class="text-xl font-bold text-white mb-2">Classificar</h3>
+                    <p class="text-[#a8b2d1] text-sm flex-grow">Marque cada item: <strong class="text-white">Importante</strong> (move meta) ou <strong class="text-white">Urgente</strong> (prazo/risco). Elimine, delegue ou adie o resto.</p>
+                </div>
+
+                <div class="hidden md:flex items-center text-4xl text-[#F7931A] font-bold">→</div>
+
+                <div class="bg-[#112240] rounded-lg shadow-xl p-6 flow-step flex flex-col ring-4 ring-[#F7931A]">
+                    <span class="text-sm font-bold text-white">ETAPA 3 (5 min) - A ESCOLHA</span>
+                    <h3 class="text-xl font-bold text-white mb-2">Escolher as 3</h3>
+                    <p class="text-white text-sm flex-grow">Selecione <strong class="text-white">apenas três</strong> itens. Critérios: impacto em receita, cliente, prazo ou destravar processos.</p>
+                </div>
+                
+                <div class="hidden md:flex items-center text-4xl text-[#F7931A] font-bold">→</div>
+
+                <div class="bg-[#112240] rounded-lg shadow-xl p-6 flow-step flex flex-col border border-[#132f5e]">
+                    <span class="text-sm font-bold text-[#F7931A]">ETAPA 4 (5 min)</span>
+                    <h3 class="text-xl font-bold text-white mb-2">Quebrar em Passos</h3>
+                    <p class="text-[#a8b2d1] text-sm flex-grow">Transforme cada prioridade em um mini-plano com verbo, escopo e resultado claro.</p>
+                </div>
+
+                <div class="hidden md:flex items-center text-4xl text-[#F7931A] font-bold">→</div>
+
+                <div class="bg-[#112240] rounded-lg shadow-xl p-6 flow-step flex flex-col border border-[#132f5e]">
+                    <span class="text-sm font-bold text-[#F7931A]">ETAPA 5 (3 min)</span>
+                    <h3 class="text-xl font-bold text-white mb-2">Blindar o Foco</h3>
+                    <p class="text-[#a8b2d1] text-sm flex-grow">Bloqueie 3 blocos de 50-60 min na agenda e avise a equipe. Não abra novas frentes até concluir.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="ia-sugestoes" class="my-20">
+            <div class="circuit-card rounded-lg shadow-xl p-6 md:p-8">
+                <h2 class="text-3xl font-bold text-center mb-4 text-[#F7931A]">✨ Assistente de Foco</h2>
+                <p class="text-lg text-center max-w-2xl mx-auto mb-6 text-[#a8b2d1]">Faça seu "despejo mental" (Etapa 1) abaixo e deixe a IA sugerir suas 3 prioridades.</p>
+                
+                <div class="max-w-xl mx-auto">
+                    <textarea id="brainDumpInput"
+                        class="w-full h-40 p-3 rounded-md bg-[#0a192f] text-[#ccd6f6] border border-[#132f5e] focus:ring-2 focus:ring-[#F7931A] focus:outline-none"
+                        placeholder="Ex: Ligar para cliente B, terminar relatório financeiro, comprar café, agendar dentista, faturar projeto Y, responder 50 emails..."></textarea>
+                    
+                    <button id="getSuggestionsButton"
+                        class="mt-4 w-full bg-[#F7931A] text-[#0a192f] font-bold py-3 px-6 rounded-md shadow-lg transition-transform transform hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center space-x-2">
+                        <span id="buttonText">Sugerir Prioridades</span>
+                        <div id="loadingSpinner" class="spinner hidden"></div>
+                    </button>
+
+                    <div id="suggestionsOutput" class="mt-6 p-4 bg-[#0a192f] rounded-md border border-[#132f5e] hidden">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="exemplos" class="my-16">
+            <h2 class="text-3xl font-bold text-center mb-8 text-[#F7931A]">Exemplos Práticos por Perfil</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                
+                <div class="bg-[#112240] rounded-lg shadow-xl p-6 border border-[#132f5e]">
+                    <h3 class="text-xl font-bold text-[#64ffda] mb-3">PME (Serviços B2B)</h3>
+                    <ul class="list-decimal list-inside space-y-1 text-sm text-[#a8b2d1]">
+                        <li>Fechar proposta chave para cliente com maior potencial.</li>
+                        <li>Reunião de alinhamento para destravar entrega em atraso.</li>
+                        <li>Publicar peça de geração de demanda (post técnico com CTA).</li>
+                    </ul>
+                </div>
+
+                <div class="bg-[#112240] rounded-lg shadow-xl p-6 border border-[#132f5e]">
+                    <h3 class="text-xl font-bold text-[#64ffda] mb-3">Clínica / Consultório</h3>
+                    <ul class="list-decimal list-inside space-y-1 text-sm text-[#a8b2d1]">
+                        <li>Confirmar agenda da semana e reduzir faltas com automação.</li>
+                        <li>Revisar protocolos de atendimento de maior queixa.</li>
+                        <li>Contato ativo para pacientes em acompanhamento (retorno).</li>
+                    </ul>
+                </div>
+
+                <div class="bg-[#112240] rounded-lg shadow-xl p-6 border border-[#132f5e]">
+                    <h3 class="text-xl font-bold text-[#64ffda] mb-3">Autônomo (Marketing/Tech)</h3>
+                    <ul class="list-decimal list-inside space-y-1 text-sm text-[#a8b2d1]">
+                        <li>Entregar versão 1 do projeto do cliente A.</li>
+                        <li>Gravar 1 conteúdo com CTA para orçamento.</li>
+                        <li>Faturar e organizar recebíveis do mês.</li>
+                    </ul>
+                </div>
+
+                <div class="bg-[#112240] rounded-lg shadow-xl p-6 border border-[#132f5e]">
+                    <h3 class="text-xl font-bold text-[#64ffda] mb-3">Comércio Local</h3>
+                    <ul class="list-decimal list-inside space-y-1 text-sm text-[#a8b2d1]">
+                        <li>Repôr estoque de itens campeões.</li>
+                        <li>Campanha relâmpago no WhatsApp para clientes VIP.</li>
+                        <li>Arrumar vitrine com ticket médio em destaque.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="metricas" class="my-16">
+            <div class="circuit-card rounded-lg shadow-xl p-6 md:p-8">
+                <h2 class="text-3xl font-bold text-center mb-6 text-[#F7931A]">Como Medir seu Progresso</h2>
+                <div class="grid md:grid-cols-2 gap-8 items-center">
+                    <div>
+                        <p class="text-lg mb-4 text-[#a8b2d1]">A regra só funciona se você medir. O maior indicador é a consistência. Acompanhe semanalmente:</p>
+                        <ul class="list-disc list-inside space-y-2 text-[#a8b2d1]">
+                            <li class="font-semibold text-[#ccd6f6]">% de dias com 3 prioridades concluídas</li>
+                            <li>Tempo de foco executado vs. planejado</li>
+                            <li>Receita/Leads gerados pelas prioridades</li>
+                            <li>Satisfação do cliente (NPS)</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <p class="text-center font-semibold text-lg mb-2 text-[#ccd6f6]">Progresso Esperado: % de Dias Concluídos</p>
+                        <div class="chart-container-bar">
+                            <canvas id="progressChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="armadilhas" class="my-16">
+            <h2 class="text-3xl font-bold text-center mb-8 text-[#F7931A]">Armadilhas Comuns (e Como Evitar)</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="bg-red-900 bg-opacity-30 border border-red-500 rounded-lg shadow-lg p-6">
+                    <h3 class="text-2xl font-bold text-white mb-4">❌ Não Faça</h3>
+                    <ul class="space-y-3 text-[#a8b2d1]">
+                        <li><strong>Enfeitar o planner demais:</strong> Perde-se tempo na forma, não no conteúdo.</li>
+                        <li><strong>Colocar 5-7 "prioridades":</strong> Se tudo é prioridade, nada é.</li>
+                        <li><strong>Dizer "sim" sem critério:</strong> Aceitar interrupções que não geram valor.</li>
+                        <li><strong>Começar pelo fácil:</strong> Deixar o que gera mais valor para o fim do dia.</li>
+                    </ul>
+                </div>
+                <div class="bg-green-900 bg-opacity-30 border border-green-500 rounded-lg shadow-lg p-6">
+                    <h3 class="text-2xl font-bold text-white mb-4">✅ Faça</h3>
+                    <ul class="space-y-3 text-[#a8b2d1]">
+                        <li><strong>Mantenha simples:</strong> O foco é a execução.</li>
+                        <li><strong>Limite-se a 3:</strong> Force a escolha do que realmente importa.</li>
+                        <li><strong>Use um checklist de impacto:</strong> Pergunte "isso move a meta?" antes de aceitar.</li>
+                        <li><strong>Comece pelo que gera valor:</strong> Use sua melhor energia na tarefa mais importante.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <footer class="text-center my-12 p-8 bg-[#112240] rounded-lg shadow-xl border border-[#132f5e]">
+            <h2 class="text-2xl font-bold text-[#F7931A] mb-4">Próximo Passo</h2>
+            <p class="text-lg mb-6 max-w-2xl mx-auto text-[#a8b2d1]">Quer aplicar a Regra das 3 Prioridades com a sua equipe e integrar ao UPMETRIKA? Fale com a up.consultoria360 para uma demo guiada.</p>
+            <span class="text-xs text-gray-500">Autor: up.consultoria360 — inovação prática para PMEs, clínicas, autônomos e comércios.</span>
+        </footer>
+
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            const tooltipTitleCallback = (tooltipItems) => {
+                const item = tooltipItems[0];
+                let label = item.chart.data.labels[item.dataIndex];
+                if (Array.isArray(label)) {
+                    return label.join(' ');
+                } else {
+                    return label;
+                }
+            };
+            
+            const chartTextColor = '#ccd6f6';
+            const chartGridColor = 'rgba(204, 214, 246, 0.1)';
+            const metrikaOrange = '#F7931A';
+            const metrikaRed = '#FF4136'; 
+            const cardBgColor = '#112240';
+
+            const energyCtx = document.getElementById('energyChart').getContext('2d');
+            new Chart(energyCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: [
+                        ['Energia Perdida', '(Context Switch)'], 
+                        'Energia Focada'
+                    ],
+                    datasets: [{
+                        data: [40, 60],
+                        backgroundColor: [
+                            metrikaRed, 
+                            metrikaOrange
+                        ],
+                        borderColor: cardBgColor,
+                        borderWidth: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                color: chartTextColor,
+                                font: {
+                                    size: 14
+                                }
+                            }
+                        },
+                        tooltip: {
+                            callbacks: {
+                                title: tooltipTitleCallback
+                            }
+                        }
+                    }
+                }
+            });
+
+            const progressCtx = document.getElementById('progressChart').getContext('2d');
+            new Chart(progressCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['Semana 1', 'Semana 2', 'Semana 3', 'Semana 4'],
+                    datasets: [{
+                        label: '% de Dias com 3 Prioridades Concluídas',
+                        data: [40, 55, 70, 85], 
+                        backgroundColor: metrikaOrange,
+                        borderRadius: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 100,
+                            grid: {
+                                color: chartGridColor
+                            },
+                            ticks: {
+                                color: chartTextColor
+                            }
+                        },
+                        x: {
+                            grid: {
+                                display: false
+                            },
+                            ticks: {
+                                color: chartTextColor
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            callbacks: {
+                                title: tooltipTitleCallback
+                            }
+                        }
+                    }
+                }
+            });
+
+
+            const getSuggestionsButton = document.getElementById('getSuggestionsButton');
+            const buttonText = document.getElementById('buttonText');
+            const loadingSpinner = document.getElementById('loadingSpinner');
+            const brainDumpInput = document.getElementById('brainDumpInput');
+            const suggestionsOutput = document.getElementById('suggestionsOutput');
+            
+            getSuggestionsButton.addEventListener('click', async () => {
+                const userPrompt = brainDumpInput.value;
+                if (!userPrompt.trim()) {
+                    suggestionsOutput.innerHTML = '<p class="text-yellow-400">Por favor, insira suas tarefas primeiro.</p>';
+                    suggestionsOutput.classList.remove('hidden');
+                    return;
+                }
+
+                buttonText.textContent = 'Analisando...';
+                loadingSpinner.classList.remove('hidden');
+                getSuggestionsButton.disabled = true;
+                suggestionsOutput.classList.add('hidden');
+
+                try {
+                    const responseText = await callGemini(userPrompt);
+                    const htmlResponse = simpleMarkdownToHtml(responseText);
+                    suggestionsOutput.innerHTML = htmlResponse;
+                    suggestionsOutput.classList.remove('hidden');
+                } catch (error) {
+                    console.error('Gemini API call failed:', error);
+                    suggestionsOutput.innerHTML = '<p class="text-red-400">Desculpe, ocorreu um erro ao tentar sugerir prioridades. Tente novamente mais tarde.</p>';
+                    suggestionsOutput.classList.remove('hidden');
+                } finally {
+                    buttonText.textContent = 'Sugerir Prioridades';
+                    loadingSpinner.classList.add('hidden');
+                    getSuggestionsButton.disabled = false;
+                }
+            });
+
+            async function fetchWithBackoff(url, options, retries = 3, delay = 1000) {
+                try {
+                    const response = await fetch(url, options);
+                    if (!response.ok) {
+                        if ((response.status === 429 || response.status >= 500) && retries > 0) {
+                            await new Promise(res => setTimeout(res, delay));
+                            return fetchWithBackoff(url, options, retries - 1, delay * 2);
+                        }
+                        throw new Error(`HTTP error! status: ${response.status}`);
+                    }
+                    return response.json();
+                } catch (error) {
+                    if (retries > 0) {
+                        await new Promise(res => setTimeout(res, delay));
+                        return fetchWithBackoff(url, options, retries - 1, delay * 2);
+                    }
+                    console.error('Fetch failed after retries:', error);
+                    throw error;
+                }
+            }
+
+            async function callGemini(userPrompt) {
+                const apiKey = ""; 
+                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+                
+                const systemPrompt = `Você é um assistente de produtividade executiva, especialista no "Método das 3 Prioridades". Sua tarefa é analisar o "despejo mental" de um usuário e identificar as 3 prioridades mais impactantes.
+
+                Regras:
+                1.  **Analise o Impacto:** Foque em tarefas que geram receita, destravam processos, ou têm impacto direto em clientes (conforme o guia).
+                2.  **Seja Conciso:** Liste APENAS 3 prioridades.
+                3.  **Formato de Resposta:** Use o seguinte formato Markdown, em português:
+                
+                **Prioridade 1:** [Nome da Prioridade]
+                *Justificativa:* [Explicação curta de por que esta é uma prioridade (máx. 1-2 frases)]
+                
+                **Prioridade 2:** [Nome da Prioridade]
+                *Justificativa:* [Explicação curta]
+                
+                **Prioridade 3:** [Nome da Prioridade]
+                *Justificativa:* [Explicação curta]`;
+
+                const payload = {
+                    contents: [{ parts: [{ text: userPrompt }] }],
+                    systemInstruction: {
+                        parts: [{ text: systemPrompt }]
+                    },
+                    generationConfig: {
+                        temperature: 0.5,
+                        topK: 1,
+                        topP: 1,
+                        maxOutputTokens: 2048,
+                    }
+                };
+
+                const result = await fetchWithBackoff(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                const candidate = result.candidates?.[0];
+                if (candidate && candidate.content?.parts?.[0]?.text) {
+                    return candidate.content.parts[0].text;
+                } else {
+                    throw new Error('No valid response from API');
+                }
+            }
+            
+            function simpleMarkdownToHtml(md) {
+                return md
+                    .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+                    .replace(/\*(.*?)\*/g, '<em>$1</em>')
+                    .replace(/\n/g, '<br>');
+            }
+        });
+    </script>
+
+</body>
+</html>
